@@ -230,7 +230,7 @@ Gate: checked-in reproducible tests and an architecture/format walkthrough. A ti
 
 WAL and SSTable count grow indefinitely; reads degrade as runs accumulate; the full index consumes memory; flushes block; WAL sync occurs per mutation; scans collect results. These are educationally useful limitations to measure and replace, not performance claims.
 
-Phase 1 should introduce compaction with manifest add/remove edits, a safe WAL rotation/reclamation protocol, sparse/block indexes, filters, cache, then background/concurrent access with explicit ownership and publication rules. Tombstones may be dropped only when no older reachable value can be resurrected. Benchmark instrumentation follows actual engine behavior; adaptive controllers remain out of the implementation until their prerequisites exist.
+Phase 1 should introduce compaction with manifest add/remove edits, a safe WAL rotation/reclamation protocol, sparse/block indexes, filters, cache, then background/concurrent access with explicit ownership and publication rules. Tombstones may be dropped only when no older reachable value can be resurrected. Benchmark instrumentation follows actual engine behavior; adaptive controllers remain out of the implementation until their prerequisites exist. The Jev adaptive-policy plan is in `jev-adaptive-policy.md`.
 
 ## Interview questions to answer before moving on
 

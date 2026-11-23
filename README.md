@@ -1,8 +1,15 @@
-# Jev storage engine
+# Plasticitree
 
 A Rust storage engine built to study persistence, recovery, and eventually
-workload-adaptive LSM policies. **Phase 0 is implemented.** Jev is not connected;
-all current behavior is deterministic.
+workload-adaptive LSM policies. Jev is the planned adaptive policy layer: a
+model-driven controller that will tune storage decisions such as when and what to
+compact. The library crate is named `jev-storage`.
+
+**Status:** Phase 0 (durability and recovery) is implemented and tested.
+Compaction is Phase 1. Jev is the goal this project is building toward, not
+something that exists yet: it is not connected, and all current engine behavior
+is deterministic. The plan for building and evaluating it is in
+[`docs/jev-adaptive-policy.md`](docs/jev-adaptive-policy.md).
 
 This is an educational storage engine, not a production database. It implements
 byte-oriented `put`, `get`, `delete`, and half-open range `scan`, a synchronous
@@ -120,9 +127,17 @@ and scans materialize an ordered merge before returning results. Memtable byte
 statistics exclude tree and allocator overhead. These costs grow with the data;
 no throughput or latency improvements are claimed.
 
-Phase 1 will add actual LSM level/compaction mechanics and safe reclamation before
-introducing background concurrency. Benchmarking precedes adaptive policies.
-Jev will remain an optional control-plane experiment.
+## Roadmap
+
+1. **Phase 0, durability and recovery:** done (this README).
+2. **Phase 1, compaction and reclamation:** LSM level/compaction mechanics and
+   safe WAL/SSTable reclamation, before any background concurrency.
+3. **Benchmarking:** deterministic workloads and cost counters, so policies can
+   be compared. This precedes any adaptive policy.
+4. **Jev:** an optional, out-of-band policy advisor (accessed through OpenRouter)
+   that proposes storage-policy changes. It can only choose among actions the
+   engine already proves safe; it is never on the correctness path. See
+   [`docs/jev-adaptive-policy.md`](docs/jev-adaptive-policy.md).
 
 ## Read the implementation
 
@@ -132,3 +147,5 @@ Jev will remain an optional control-plane experiment.
 - `src/manifest.rs`: file publication and flush watermarks.
 - `docs/file-format.md`: exact version-1 binary layouts and recovery rules.
 - `docs/phase-0-plan.md`: design tradeoffs and implementation milestones.
+- `docs/jev-adaptive-policy.md`: plan for the Jev adaptive policy layer and how
+  it will be evaluated.

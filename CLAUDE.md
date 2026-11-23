@@ -20,7 +20,7 @@ cargo test --lib engine::tests                # unit tests inside src/engine.rs 
 
 ## Architecture
 
-A single-threaded, synchronous LSM-style key-value engine (Phase 0). `Engine` (`src/engine.rs`) owns everything and every operation takes `&mut self`; there is no concurrency, background work, compaction, or WAL truncation by design.
+Plasticitree (crate `jev-storage`): a single-threaded, synchronous LSM-style key-value engine (Phase 0). `Engine` (`src/engine.rs`) owns everything and every operation takes `&mut self`; there is no concurrency, background work, compaction, or WAL truncation by design.
 
 **Write path:** `put`/`delete` → assign next sequence number → append + `sync` WAL → insert into memtable (`BTreeMap`). A tombstone (`value: None`) is distinct from an empty value.
 
@@ -41,3 +41,4 @@ A single-threaded, synchronous LSM-style key-value engine (Phase 0). `Engine` (`
 - `docs/file-format.md` is the authoritative version-1 byte layout (WAL, MANIFEST, SSTable, mutation payload) and publication order. Changing any encoding, magic, or protocol step requires updating it; unsupported versions intentionally fail to open.
 - `README.md` states the exact tested durability scope (process crash, not power loss; Windows has no directory sync). Don't broaden those claims without tests backing them.
 - `docs/phase-0-plan.md` holds design rationale and the explicit non-goals for Phase 0 (no compaction, levels, Bloom filters, caches, concurrency). Phase 1 plans compaction/reclamation before any concurrency.
+- `docs/jev-adaptive-policy.md` is the plan for Jev, the adaptive policy layer (an LLM called via OpenRouter). Nothing in it is implemented. Jev must never be on the correctness path, `cargo test` must never hit the network, and the OpenRouter client must live outside the `jev-storage` crate.
