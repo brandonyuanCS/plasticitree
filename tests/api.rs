@@ -1,4 +1,4 @@
-use jev_storage::{Engine, Error, MAX_KEY_SIZE, MAX_VALUE_SIZE};
+use plasticitree::{Engine, Error, MAX_KEY_SIZE, MAX_VALUE_SIZE};
 use tempfile::tempdir;
 
 #[test]
